@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Card Layout with Implicit Grid</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card h2 {
+            padding: 15px;
+            color: #333;
+        }
+
+        .card p {
+            padding: 0 15px 15px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .card button {
+            margin: 0 15px 15px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .card button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Card Gallery</h1>
+
+    <div class="card-container">
+
+        <div class="card">
+            <img src="https://picsum.photos/id/1015/400/250" alt="Mountain">
+            <h2>Mountain</h2>
+            <p>Beautiful mountain view with fresh air and natural beauty.</p>
+            <button>Read More</button>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/id/1016/400/250" alt="Forest">
+            <h2>Forest</h2>
+            <p>Explore the green forest and enjoy the beauty of nature.</p>
+            <button>Read More</button>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/id/1018/400/250" alt="Nature">
+            <h2>Nature</h2>
+            <p>Nature gives us peace, happiness and fresh surroundings.</p>
+            <button>Read More</button>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/id/1020/400/250" alt="Wildlife">
+            <h2>Wildlife</h2>
+            <p>Discover beautiful wildlife and amazing animals.</p>
+            <button>Read More</button>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/id/1024/400/250" alt="Animals">
+            <h2>Animals</h2>
+            <p>Animals make our environment beautiful and balanced.</p>
+            <button>Read More</button>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/id/1035/400/250" alt="Waterfall">
+            <h2>Waterfall</h2>
+            <p>Enjoy the amazing waterfall and beautiful scenery.</p>
+            <button>Read More</button>
+        </div>
+
+    </div>
+
+</body>
+</html>

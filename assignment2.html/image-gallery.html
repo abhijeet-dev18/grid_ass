@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Creative Image Gallery</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 30px 15px;
+        }
+
+        h1 {
+            text-align: center;
+            background: royalblue;
+            color: white;
+            padding: 20px;
+            margin-bottom: 40px;
+            font-size: 35px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #222;
+        }
+
+        .animal-section {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            background: #e9b900;
+            padding: 30px;
+        }
+
+        .animal-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .animal {
+            aspect-ratio: 1;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid white;
+        }
+
+        .animal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .animal:nth-child(2) {
+            grid-column: 2;
+        }
+
+        .nature-section {
+            max-width: 1000px;
+            margin: 0 auto 50px;
+        }
+
+        .nature-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 180px);
+            gap: 8px;
+        }
+
+        .nature-item {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .nature-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .nature-item:nth-child(1) {
+            grid-column: 1 / 3;
+            grid-row: 1 / 3;
+            clip-path: polygon(0 0, 100% 0, 75% 100%, 0 100%);
+        }
+
+        .nature-item:nth-child(2) {
+            grid-column: 3 / 5;
+            grid-row: 1;
+        }
+
+        .nature-item:nth-child(3) {
+            grid-column: 3;
+            grid-row: 2 / 4;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 75%);
+        }
+
+        .nature-item:nth-child(4) {
+            grid-column: 4;
+            grid-row: 2;
+        }
+
+        .nature-item:nth-child(5) {
+            grid-column: 1 / 3;
+            grid-row: 3;
+        }
+
+        .nature-item:nth-child(6) {
+            grid-column: 4;
+            grid-row: 3;
+        }
+
+        .anime-section {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+        }
+
+        .anime-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 190px;
+            gap: 12px;
+        }
+
+        .anime-item {
+            overflow: hidden;
+            border-radius: 5px;
+        }
+
+        .anime-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: 0.4s;
+        }
+
+        .anime-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .anime-item:nth-child(2) {
+            grid-row: span 2;
+        }
+
+
+        @media (max-width: 768px) {
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .nature-gallery {
+                grid-template-rows: repeat(3, 140px);
+            }
+
+            .anime-gallery {
+                grid-auto-rows: 150px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            body {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .animal-section {
+                padding: 15px;
+            }
+
+            .animal-gallery {
+                gap: 5px;
+            }
+
+            .animal {
+                border-width: 3px;
+            }
+
+            .nature-gallery {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 140px);
+            }
+
+            .nature-item:nth-child(1) {
+                grid-column: 1 / 3;
+                grid-row: 1;
+                clip-path: none;
+            }
+
+            .nature-item:nth-child(2) {
+                grid-column: 1;
+                grid-row: 2;
+            }
+
+            .nature-item:nth-child(3) {
+                grid-column: 2;
+                grid-row: 2;
+                clip-path: none;
+            }
+
+            .nature-item:nth-child(4) {
+                grid-column: 1;
+                grid-row: 3;
+            }
+
+            .nature-item:nth-child(5) {
+                grid-column: 2;
+                grid-row: 3;
+            }
+
+            .nature-item:nth-child(6) {
+                display: none;
+            }
+
+            .anime-gallery {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 150px;
+            }
+
+            .anime-item:nth-child(2) {
+                grid-row: span 1;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>CREATIVE IMAGE GALLERY</h1>
+
+    <section class="animal-section">
+
+        <h2>ANIMAL GALLERY</h2>
+
+        <div class="animal-gallery">
+
+            <div class="animal">
+                <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=400" alt="Dog">
+            </div>
+
+            <div class="animal">
+                <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=400" alt="Lion">
+            </div>
+
+            <div class="animal">
+                <img src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=400" alt="Tiger">
+            </div>
+
+            <div class="animal">
+                <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=400" alt="Fox">
+            </div>
+
+            <div class="animal">
+                <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400" alt="Dog">
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="nature-section">
+
+        <h2>NATURE GALLERY</h2>
+
+        <div class="nature-gallery">
+
+            <div class="nature-item">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="Nature">
+            </div>
+
+            <div class="nature-item">
+                <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600" alt="Mountain">
+            </div>
+
+            <div class="nature-item">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600" alt="Forest">
+            </div>
+
+            <div class="nature-item">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600" alt="Lake">
+            </div>
+
+            <div class="nature-item">
+                <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600" alt="Sunset">
+            </div>
+
+            <div class="nature-item">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600" alt="Mountain">
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="anime-section">
+
+        <h2>ANIME IMAGE GALLERY</h2>
+
+        <div class="anime-gallery">
+
+            <div class="anime-item">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400" alt="Portrait 1">
+            </div>
+
+            <div class="anime-item">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400" alt="Portrait 2">
+            </div>
+
+            <div class="anime-item">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=400" alt="Portrait 3">
+            </div>
+
+            <div class="anime-item">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400" alt="Portrait 4">
+            </div>
+
+            <div class="anime-item">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400" alt="Portrait 5">
+            </div>
+
+            <div class="anime-item">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400" alt="Portrait 6">
+            </div>
+
+            <div class="anime-item">
+                <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400" alt="Portrait 7">
+            </div>
+
+            <div class="anime-item">
+                <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?w=400" alt="Portrait 8">
+            </div>
+
+            <div class="anime-item">
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=400" alt="Portrait 9">
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

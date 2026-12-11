@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog Page Layout</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+        }
+
+        .blog-container {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            grid-template-rows: 100px 400px 80px;
+
+            grid-template-areas:
+                "header header"
+                "sidebar main"
+                "footer footer";
+
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .header {
+            grid-area: header;
+            background-color: skyblue;
+            text-align: center;
+        }
+
+        .sidebar {
+            grid-area: sidebar;
+            background-color: lightgreen;
+            padding: 20px;
+        }
+
+        .main {
+            grid-area: main;
+            background-color: lightyellow;
+            padding: 20px;
+        }
+
+        .footer {
+            grid-area: footer;
+            background-color: lightcoral;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="blog-container">
+
+        <header class="header">
+            <h1>My Blog Website</h1>
+        </header>
+
+        <aside class="sidebar">
+            <h2>Sidebar</h2>
+            <p>Home</p>
+            <p>About</p>
+            <p>Contact</p>
+        </aside>
+
+        <main class="main">
+            <h2>Welcome to My Blog</h2>
+            <p>This is my first blog page using CSS Grid.</p>
+
+            <h3>HTML and CSS</h3>
+            <p>HTML creates the structure of a website.</p>
+            <p>CSS makes the website beautiful.</p>
+        </main>
+
+        <footer class="footer">
+            <p>Copyright © 2026 My Blog</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

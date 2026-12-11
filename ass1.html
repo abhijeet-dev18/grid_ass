@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Basic Grid Layout</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 25px;
+        }
+
+        .box1 { background-color: red; }
+        .box2 { background-color: blue; }
+        .box3 { background-color: green; }
+        .box4 { background-color: orange; }
+        .box5 { background-color: purple; }
+        .box6 { background-color: brown; }
+        .box7 { background-color: pink; }
+        .box8 { background-color: teal; }
+        .box9 { background-color: coral; }
+    </style>
+</head>
+
+<body>
+
+    <h1>Basic Grid Layout</h1>
+
+    <div class="container">
+        <div class="box box1">1</div>
+        <div class="box box2">2</div>
+        <div class="box box3">3</div>
+        <div class="box box4">4</div>
+        <div class="box box5">5</div>
+        <div class="box box6">6</div>
+        <div class="box box7">7</div>
+        <div class="box box8">8</div>
+        <div class="box box9">9</div>
+    </div>
+
+</body>
+</html>

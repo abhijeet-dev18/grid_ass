@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fruit Image Gallery</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 200px);
+            gap: 12px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .item {
+            overflow: hidden;
+            border-radius: 5px;
+        }
+
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .grapes {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .strawberry {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .watermelon {
+            grid-column: 3;
+            grid-row: 1 / 3;
+        }
+
+        .orange {
+            grid-column: 1 / 3;
+            grid-row: 2;
+        }
+
+        .papaya {
+            grid-column: 1;
+            grid-row: 3;
+        }
+
+        .pineapple {
+            grid-column: 2 / 4;
+            grid-row: 3;
+        }
+
+        @media (max-width: 600px) {
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(4, 160px);
+            }
+
+            .grapes {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .strawberry {
+                grid-column: 2;
+                grid-row: 1;
+            }
+
+            .orange {
+                grid-column: 1 / 3;
+                grid-row: 2;
+            }
+
+            .watermelon {
+                grid-column: 1;
+                grid-row: 3;
+            }
+
+            .papaya {
+                grid-column: 2;
+                grid-row: 3;
+            }
+
+            .pineapple {
+                grid-column: 1 / 3;
+                grid-row: 4;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Fruit Image Gallery</h1>
+
+    <div class="gallery">
+
+        <div class="item grapes">
+            <img src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=600" alt="Grapes">
+        </div>
+
+        <div class="item strawberry">
+            <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600" alt="Strawberry">
+        </div>
+
+        <div class="item watermelon">
+            <img src="https://images.unsplash.com/photo-1563114773-84221bd62daa?w=600" alt="Watermelon">
+        </div>
+
+        <div class="item orange">
+            <img src="https://images.unsplash.com/photo-1547514701-42782101795e?w=800" alt="Orange">
+        </div>
+
+        <div class="item papaya">
+            <img src="https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?w=600" alt="Papaya">
+        </div>
+
+        <div class="item pineapple">
+            <img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=800" alt="Pineapple">
+        </div>
+
+    </div>
+
+</body>
+</html>
